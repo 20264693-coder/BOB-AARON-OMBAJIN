@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design Project Plan | Basura Waste</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f5f2e9;
+      color: #14342b;
+    }
+    .slide {
+      display: none;
+      min-height: 80vh;
+      padding: 3rem 2rem;
+      max-width: 60rem;
+      margin: 0 auto;
+    }
+    .slide.active { display: block; }
+    .dark {
+      background-color: #14342b;
+      color: #f5f2e9;
+    }
+    h1 { font-size: 3rem; margin: 0 0 1rem; }
+    h2 { font-size: 2rem; color: #2e7d4f; }
+    .dark h2 { color: #e9a93b; }
+    ul { line-height: 1.8; font-size: 1.2rem; }
+    .swatch {
+      display: inline-block;
+      width: 8rem;
+      padding: 1rem;
+      margin: 0.25rem;
+      border-radius: 0.5rem;
+      font-weight: bold;
+    }
+    nav {
+      text-align: center;
+      padding: 1rem;
+    }
+    button {
+      background-color: #2e7d4f;
+      color: #ffffff;
+      border: 0;
+      border-radius: 0.5rem;
+      padding: 0.6rem 1.4rem;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:focus-visible { outline: 3px solid #e9a93b; }
+  </style>
+</head>
+<body>
+  <section class="slide dark active">
+    <p>Design Project Plan (Draft)</p>
+    <h1>Basura Waste</h1>
+    <p>An environment theme: a recycling and waste segregation guide for Philippine households.</p>
+    <p>Bob Aaron B. Ombajin, Section IAA1</p>
+  </section>
+
+  <section class="slide">
+    <h2>Objective</h2>
+    <ul>
+      <li>Educate: plain-language guides for each material</li>
+      <li>Locate: drop-off points and collection tips</li>
+      <li>Act: home and school checklists to reduce waste</li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <h2>Target Audience</h2>
+    <ul>
+      <li>Households in Metro Manila</li>
+      <li>Students and schools</li>
+      <li>Small businesses and barangay groups</li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <h2>Pages (18)</h2>
+    <ul>
+      <li>Core: Home, About, Why Recycle, Videos, Gallery, References, Contact</li>
+      <li>Materials: Plastics, Paper, Glass and Metal, E-Waste, Hazardous Waste, Composting</li>
+      <li>Take Action: Segregation Guide, Drop-off Points, RA 9003, Home Tips, School Tips</li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <h2>Layout / Wireframe</h2>
+    <ul>
+      <li>Header with logo and menu</li>
+      <li>Hero with the "Which bin?" search</li>
+      <li>Three material cards</li>
+      <li>Footer with quick links and references</li>
+    </ul>
+  </section>
+
+  <section class="slide dark">
+    <h2>Color Scheme</h2>
+    <span class="swatch" style="background-color:#f5f2e9;color:#14342b;">#F5F2E9<br>Background</span>
+    <span class="swatch" style="background-color:#1f4a3d;color:#f5f2e9;">#14342B<br>Text</span>
+    <span class="swatch" style="background-color:#2e7d4f;color:#ffffff;">#2E7D4F<br>Links</span>
+    <span class="swatch" style="background-color:#e9a93b;color:#14342b;">#E9A93B<br>Highlights</span>
+    <p>Fonts: Space Grotesk for headings, Inter for body text.</p>
+  </section>
+
+  <section class="slide">
+    <h2>References</h2>
+    <p>Republic of the Philippines. (2001). <i>Republic Act No. 9003: Ecological Solid Waste Management Act of 2000</i>.</p>
+    <p>World Wide Web Consortium. (2023). <i>Web Content Accessibility Guidelines (WCAG) 2.2</i>.</p>
+    <p>Mozilla. (n.d.). <i>MDN Web Docs: Learn web development</i>.</p>
+  </section>
+
+  <nav aria-label="Slide controls">
+    <button id="prev" type="button">Previous</button>
+    <span id="count"></span>
+    <button id="next" type="button">Next</button>
+  </nav>
+
+  <script>
+    var slides = document.querySelectorAll(".slide");
+    var current = 0;
+
+    function show(n) {
+      slides[current].classList.remove("active");
+      current = Math.max(0, Math.min(slides.length - 1, n));
+      slides[current].classList.add("active");
+      document.getElementById("count").textContent = (current + 1) + " / " + slides.length;
+    }
+
+    document.getElementById("prev").addEventListener("click", function () { show(current - 1); });
+    document.getElementById("next").addEventListener("click", function () { show(current + 1); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { show(current + 1); }
+      if (e.key === "ArrowLeft") { show(current - 1); }
+    });
+
+    show(0);
+  </script>
+</body>
+</html>
